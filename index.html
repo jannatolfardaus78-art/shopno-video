@@ -55,3 +55,59 @@ document.getElementById('player').src=URL.createObjectURL(this.files[0]);
 </script>
 </body>
 </html>
+
+function makeDrama() {
+  const title = document.getElementById("storyTitle").value;
+  const story = document.getElementById("storyInput").value;
+  const style = document.getElementById("cartoonStyle").value;
+  const duration = document.getElementById("duration").value;
+
+  if (!story.trim()) {
+    alert("আগে আপনার গল্প লিখুন");
+    return;
+  }
+
+  const scenes = [
+    "গল্পের পরিচয় ও প্রথম দৃশ্য",
+    "প্রধান চরিত্রের পরিচয়",
+    "সমস্যা ও আবেগের সূচনা",
+    "গল্পের গুরুত্বপূর্ণ ঘটনা",
+    "নতুন মোড় ও উত্তেজনা",
+    "সমাধানের সিদ্ধান্ত",
+    "আবেগময় মিলন",
+    "সুন্দর সমাপ্তি ও শিক্ষা"
+  ];
+
+  let output = "নাটক: " + title + "\n";
+  output += "ধরন: " + style + "\n";
+  output += "সময়: " + duration + "\n\n";
+  output += "মূল গল্প:\n" + story + "\n\n";
+
+  scenes.forEach((scene, i) => {
+    output += "দৃশ্য " + (i + 1) + ": " + scene + "\n";
+    output += "ভিডিও প্রম্পট: " + style +
+      ", বাংলা গ্রামের পরিবেশ, একই চরিত্রের চেহারা বজায় রেখে সিনেমাটিক দৃশ্য।\n\n";
+  });
+
+  const result = document.getElementById("dramaOutput");
+  result.innerHTML = "<h3>আপনার নাটকের পরিকল্পনা তৈরি হয়েছে</h3>";
+
+  const area = document.createElement("textarea");
+  area.rows = 18;
+  area.style.width = "100%";
+  area.value = output;
+  result.appendChild(area);
+
+  const download = document.createElement("button");
+  download.textContent = "📥 নাটকের পরিকল্পনা ডাউনলোড";
+  download.onclick = function() {
+    const file = new Blob([output], {type:"text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "shopno-video-drama.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  result.appendChild(download);
+}
