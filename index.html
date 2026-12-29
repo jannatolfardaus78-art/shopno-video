@@ -1,1 +1,255 @@
-Cancel changes
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>স্বপ্ন ভিডিও</title>
+
+<style>
+body {
+  margin:0;
+  background:#101827;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header {
+  background:#172b45;
+  padding:22px;
+  text-align:center;
+}
+h1 {color:#45dfad}
+main {
+  padding:20px;
+  max-width:600px;
+  margin:auto;
+}
+.box {
+  background:#1d3049;
+  padding:20px;
+  border-radius:15px;
+  margin:15px 0;
+}
+button {
+  background:#12a878;
+  color:white;
+  border:0;
+  padding:13px 20px;
+  border-radius:9px;
+  font-size:16px;
+  width:100%;
+  margin-top:12px;
+}
+input,select,textarea {
+  padding:12px;
+  border-radius:8px;
+  width:100%;
+  box-sizing:border-box;
+  margin:10px 0;
+  font-size:16px;
+}
+textarea {
+  min-height:110px;
+}
+video {
+  width:100%;
+  border-radius:12px;
+}
+p {line-height:1.7;color:#d5e1ed}
+.scene {
+  background:#263e59;
+  padding:12px;
+  border-radius:10px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.scene h3 {color:#45dfad}
+#dramaOutput {margin-top:15px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>স্বপ্ন ভিডিও</h1>
+<p>আপনার পছন্দের ভিডিও, আপনার মাতৃভাষায়</p>
+</header>
+
+<main>
+
+<div class="box">
+<h2>🎬 ভিডিও দেখুন</h2>
+<input type="file" id="file" accept="video/*">
+<video id="player" controls style="display:none"></video>
+</div>
+
+<div class="box">
+<h2>🌍 বাংলা ডাবিং</h2>
+<p>আপনার ভিডিওর ভাষা নির্বাচন করুন</p>
+<select id="language">
+<option>ফারসি</option>
+<option>হিন্দি</option>
+<option>ইংরেজি</option>
+<option>আরবি</option>
+<option>অন্যান্য ভাষা</option>
+</select>
+<button onclick="alert('স্বয়ংক্রিয় বাংলা ডাবিং চালু করতে AI সার্ভিস সংযুক্ত করতে হবে।')">
+বাংলা ডাবিং
+</button>
+<p>শিগগিরই বাংলা কণ্ঠে ভিডিও উপভোগ করুন।</p>
+</div>
+
+<div class="box">
+<h2>🎬 AI কার্টুন নাটক তৈরি</h2>
+<p>আপনার গল্প লিখুন এবং নাটকের দৃশ্য তৈরি করুন।</p>
+
+<label>নাটকের নাম</label>
+<input id="storyTitle" placeholder="যেমন: মায়ের শেষ ইচ্ছা">
+
+<label>গল্প লিখুন</label>
+<textarea id="storyInput" placeholder="আপনার গল্প লিখুন..."></textarea>
+
+<label>ভিডিওর ধরন</label>
+<select id="cartoonStyle">
+<option>3D কার্টুন</option>
+<option>বাস্তব মানুষের মতো</option>
+</select>
+
+<label>ভিডিওর দৈর্ঘ্য</label>
+<select id="duration">
+<option>৫ মিনিট</option>
+<option>৩ মিনিট</option>
+<option>১ মিনিট</option>
+</select>
+
+<label>চরিত্রের নাম</label>
+<input id="characters" placeholder="রাকিব, মা, বাবা, বন্ধু">
+
+<button onclick="makeDrama()">
+🎥 নাটকের দৃশ্য তৈরি করুন
+</button>
+
+<div id="dramaOutput"></div>
+</div>
+
+<div class="box">
+<h2>❤️ স্বপ্ন ভিডিও</h2>
+<p>বাংলা ভাষায় বিনোদনের নতুন ঠিকানা।</p>
+</div>
+
+</main>
+
+<script>
+
+let savedDrama = "";
+
+document.getElementById("file").onchange = function() {
+  if(this.files[0]) {
+    const player = document.getElementById("player");
+    player.src = URL.createObjectURL(this.files[0]);
+    player.style.display = "block";
+  }
+};
+
+function makeDrama() {
+
+  const title = document.getElementById("storyTitle").value || "আমার নাটক";
+  const story = document.getElementById("storyInput").value;
+  const style = document.getElementById("cartoonStyle").value;
+  const duration = document.getElementById("duration").value;
+  const characters = document.getElementById("characters").value || "প্রধান চরিত্র";
+
+  if(!story.trim()) {
+    alert("আগে গল্প লিখুন।");
+    return;
+  }
+
+  const scenes = [
+    "গল্পের শুরু ও গ্রামের পরিবেশ",
+    "প্রধান চরিত্রের পরিচয়",
+    "সমস্যার সূচনা",
+    "গুরুত্বপূর্ণ ঘটনা",
+    "গল্পের নতুন মোড়",
+    "সমাধানের চেষ্টা",
+    "আবেগময় মুহূর্ত",
+    "সুন্দর সমাপ্তি"
+  ];
+
+  savedDrama =
+    "নাটকের নাম: " + title + "\n" +
+    "ভিডিও: " + style + "\n" +
+    "দৈর্ঘ্য: " + duration + "\n" +
+    "চরিত্র: " + characters + "\n\n" +
+    "গল্প: " + story + "\n\n";
+
+  let html = "<h3>আপনার নাটকের ৮টি দৃশ্য</h3>";
+
+  scenes.forEach(function(scene,index) {
+
+    const prompt =
+      style + ", cinematic animation, Bengali village, " +
+      "consistent characters: " + characters +
+      ". Story: " + story;
+
+    html +=
+      '<div class="scene">' +
+      '<h3>দৃশ্য ' + (index+1) + ': ' + scene + '</h3>' +
+      '<p>' + scene + '</p>' +
+      '<p><b>ভিডিও প্রম্পট:</b></p>' +
+      '<p>' + prompt + '</p>' +
+      '</div>';
+
+    savedDrama +=
+      "দৃশ্য " + (index+1) + ": " + scene + "\n" +
+      "ভিডিও প্রম্পট: " + prompt + "\n\n";
+  });
+
+  document.getElementById("dramaOutput").innerHTML =
+    html +
+    '<button onclick="downloadDrama()">📥 পরিকল্পনা ডাউনলোড</button>' +
+    '<button onclick="copyDrama()">📋 লেখা কপি করুন</button>';
+
+}
+
+function downloadDrama() {
+
+  if(!savedDrama) return;
+
+  const blob = new Blob(
+    ["\uFEFF" + savedDrama],
+    {type:"text/plain;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "shopno-video-drama.txt";
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function copyDrama() {
+
+  if(!savedDrama) return;
+
+  if(navigator.clipboard) {
+    navigator.clipboard.writeText(savedDrama)
+    .then(function(){
+      alert("নাটকের লেখা কপি হয়েছে।");
+    })
+    .catch(function(){
+      alert("কপি হয়নি। ডাউনলোড ব্যবহার করুন।");
+    });
+  } else {
+    alert("এই ব্রাউজারে কপি সুবিধা নেই।");
+  }
+}
+
+</script>
+
+</body>
+</html>
+
+HTML
