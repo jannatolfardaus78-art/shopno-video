@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>স্বপ্ন ভিডিও</title>
+<style>
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#172b45;padding:22px;text-align:center}
+h1{color:#45dfad}
+main{padding:20px;max-width:600px;margin:auto}
+.box{background:#1d3049;padding:20px;border-radius:15px;margin:15px 0}
+button{background:#12a878;color:white;border:0;padding:13px 20px;border-radius:9px;font-size:16px}
+input,select{padding:12px;border-radius:8px;width:100%;box-sizing:border-box;margin:10px 0}
+video{width:100%;border-radius:12px}
+p{line-height:1.7;color:#d5e1ed}
+</style>
+</head>
+<body>
+<header>
+<h1>স্বপ্ন ভিডিও</h1>
+<p>আপনার পছন্দের ভিডিও, আপনার মাতৃভাষায়</p>
+</header>
+<main>
+<div class="box">
+<h2>🎬 ভিডিও দেখুন</h2>
+<input type="file" id="file" accept="video/*">
+<video id="player" controls></video>
+</div>
+<div class="box">
+<h2>🌍 বাংলা ডাবিং</h2>
+<p>আপনার ভিডিওর ভাষা নির্বাচন করুন</p>
+<select id="language">
+<option>ফারসি</option>
+<option>হিন্দি</option>
+<option>ইংরেজি</option>
+<option>আরবি</option>
+<option>অন্যান্য ভাষা</option>
+</select>
+<button onclick="alert('বাংলা ডাবিং সুবিধাটি পরবর্তী সংস্করণে যুক্ত করা হবে।')">বাংলা ডাবিং</button>
+<p>শিগগিরই বাংলা কণ্ঠে ভিডিও উপভোগ করুন।</p>
+</div>
+<div class="box">
+<h2>❤️ স্বপ্ন ভিডিও</h2>
+<p>বাংলা ভাষায় বিনোদনের নতুন ঠিকানা।</p>
+</div>
+</main>
+<script>
+document.getElementById('file').onchange=function(){
+if(this.files[0]){
+document.getElementById('player').src=URL.createObjectURL(this.files[0]);
+}
+};
+</script>
+</body>
+</html>
